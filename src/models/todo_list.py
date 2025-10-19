@@ -13,6 +13,10 @@ class TodoList:
 
     def add_task(self, task):
         """Add a new task to the list"""
+        # Check if a task with the same title already exists
+        if any(t.title == task.title for t in self.tasks):
+            print(f"⚠️ Task '{task.title}' already exists — skipping.")
+            return
         self.tasks.append(task)
         self._save()
 
